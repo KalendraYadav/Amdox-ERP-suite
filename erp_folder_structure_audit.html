@@ -1,0 +1,270 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'SF Mono','JetBrains Mono','Fira Code',monospace;font-size:12.5px}
+.wrap{padding:16px 4px}
+.tree{line-height:1.7;color:var(--color-text-primary)}
+.row{display:flex;align-items:center;gap:0;white-space:nowrap;padding:1px 0}
+.row:hover{background:var(--color-background-secondary);border-radius:4px}
+.prefix{color:var(--color-text-tertiary);flex-shrink:0;user-select:none}
+.name{color:var(--color-text-primary)}
+.name.folder{color:#2563eb;font-weight:500}
+.name.page{color:#0891b2}
+.name.config{color:#7c3aed}
+.name.style{color:#db2777}
+.name.type{color:#059669}
+.name.service{color:#d97706}
+.name.store{color:#dc2626}
+.name.hook{color:#7c3aed}
+.badge{display:inline-flex;align-items:center;gap:3px;margin-left:8px;flex-shrink:0;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.done  {background:#dcfce7;color:#166534}
+.stub  {background:#fef9c3;color:#854d0e}
+.todo  {background:#fee2e2;color:#991b1b}
+.miss  {background:#f1f5f9;color:#64748b}
+.owner {display:inline-flex;align-items:center;margin-left:4px;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.ov{background:#eef2ff;color:#3730a3}
+.op{background:#fdf4ff;color:#7e22ce}
+.ok{background:#fff7ed;color:#c2410c}
+.oa{background:#f0fdf4;color:#166534}
+.section-header{margin:14px 0 4px;padding:5px 8px;border-radius:6px;background:var(--color-background-secondary);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:10px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;border-left:3px solid var(--color-border-secondary)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary)}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--color-text-secondary)}
+.ldot{width:8px;height:8px;border-radius:50%}
+</style>
+
+<div class="wrap">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Amdox ERP folder structure audit against spec</h2>
+
+<div class="legend">
+  <div class="leg"><div class="ldot" style="background:#22c55e"></div>Done</div>
+  <div class="leg"><div class="ldot" style="background:#eab308"></div>Stub (empty shell)</div>
+  <div class="leg"><div class="ldot" style="background:#ef4444"></div>Not built</div>
+  <div class="leg"><div class="ldot" style="background:#94a3b8"></div>Missing from project</div>
+  <div class="leg" style="margin-left:8px">
+    <span class="owner ov">V</span> Vaishnavi &nbsp;
+    <span class="owner op">P</span> Pavithraa &nbsp;
+    <span class="owner ok">K</span> Kalendra &nbsp;
+    <span class="owner oa">ALL</span> Shared
+  </div>
+</div>
+
+<div class="tree">
+
+<div class="section-header">app/ — Next.js App Router pages</div>
+
+<div class="row"><span class="prefix">├── </span><span class="name page">layout.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">dashboard/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">analytics/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">page.tsx</span><span class="badge stub">~ built (inline)</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">auth/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">login/</span></div>
+<div class="row"><span class="prefix">│   │   └── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">mfa/</span></div>
+<div class="row"><span class="prefix">│   │   └── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">select-role/</span></div>
+<div class="row"><span class="prefix">│       └── </span><span class="name page">page.tsx</span><span class="badge done">✅ auto-redirect</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">hr/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">dashboard/page.tsx</span><span class="badge stub">~ shell only</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">finance/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">dashboard/page.tsx</span><span class="badge stub">~ shell only</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">inventory/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">dashboard/page.tsx</span><span class="badge stub">~ shell only</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">projects/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">dashboard/page.tsx</span><span class="badge stub">~ shell only</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">reports/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">notifications/</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name folder">settings/</span></div>
+<div class="row"><span class="prefix">    └── </span><span class="name page">page.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/modules/ — Feature-based core</div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">dashboard/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">kpi-cards.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">revenue-trend.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">monthly-performance.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">quick-access-grid.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   └── </span><span class="name">activity-feed.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">analytics/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">forecast-chart.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">heatmap.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">sla-rings.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">ai-insights.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">analytics-kpi.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">charts.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   ├── </span><span class="name">sla-tracker.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   │   └── </span><span class="name">system-health.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">hr/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span><span class="badge todo">✗ not built</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner op">P</span></div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">finance/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span><span class="badge todo">✗ not built</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner op">P</span></div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">inventory/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span><span class="badge todo">✗ not built</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">projects/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span><span class="badge todo">✗ not built</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">reports/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">components/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="row"><span class="prefix">└── </span><span class="name folder">notifications/</span></div>
+<div class="row"><span class="prefix">    ├── </span><span class="name folder">components/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">    ├── </span><span class="name folder">hooks/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">    └── </span><span class="name folder">services/</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+
+<div class="section-header">src/shared/ — Global reusable</div>
+
+<div class="row"><span class="prefix">├── </span><span class="name folder">ui/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">button.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">card.tsx</span><span class="badge stub">~ as glass-card.tsx</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">modal.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">table.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">input.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">badge.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name">chart-wrapper.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">components/</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">sidebar.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">navbar.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   ├── </span><span class="name">footer.tsx</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">│   └── </span><span class="name">app-shell.tsx</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name folder">layout/</span></div>
+<div class="row"><span class="prefix">    └── </span><span class="name">main-layout.tsx</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/services/ — Global API layer</div>
+<div class="row"><span class="prefix">├── </span><span class="name service">api.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">authService.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">dashboardService.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">hrService.ts</span><span class="badge miss">❌ missing</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">financeService.ts</span><span class="badge miss">❌ missing</span><span class="owner op">P</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">inventoryService.ts</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">projectService.ts</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name service">reportService.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name service">notificationService.ts</span><span class="badge miss">❌ missing</span><span class="owner ok">K</span></div>
+
+<div class="section-header">src/hooks/ — Global hooks</div>
+<div class="row"><span class="prefix">├── </span><span class="name hook">useAuth.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name hook">useData.ts</span><span class="badge done">✅ done (12 hooks)</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name hook">useFetch.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name hook">useDebounce.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name hook">usePagination.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name hook">useModal.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/store/ — Zustand</div>
+<div class="row"><span class="prefix">├── </span><span class="name store">useAuthStore.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name store">useUIStore.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name store">useTenantStore.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name store">useNotificationStore.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name store">index.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/context/ — Theme & Tenant</div>
+<div class="row"><span class="prefix">├── </span><span class="name">ThemeContext.tsx</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name">TenantContext.tsx</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/types/ — TypeScript types</div>
+<div class="row"><span class="prefix">├── </span><span class="name type">index.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name type">auth.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name type">hr.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name type">finance.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name type">project.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name type">api.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/lib/ — Utilities & constants</div>
+<div class="row"><span class="prefix">├── </span><span class="name">utils.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name">rbac.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name">constants.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name">mock-data.ts</span><span class="badge done">✅ done</span><span class="owner oa">ALL</span></div>
+
+<div class="section-header">src/utils/ — Helper functions</div>
+<div class="row"><span class="prefix">├── </span><span class="name">formatters.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name">validators.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name">dateUtils.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name">exportUtils.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/styles/ — Global styles</div>
+<div class="row"><span class="prefix">├── </span><span class="name style">globals.css</span><span class="badge stub">~ in app/globals.css</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name style">variables.css</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name style">theme.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/config/ — App config</div>
+<div class="row"><span class="prefix">├── </span><span class="name config">env.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">apiConfig.ts</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name config">featureFlags.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+
+<div class="section-header">src/assets/ — Images, icons, fonts</div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">images/</span><span class="badge stub">~ bg_page.jpeg in public/</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">icons/</span><span class="badge miss">❌ missing</span><span class="owner oa">ALL</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name folder">fonts/</span><span class="badge miss">❌ missing</span><span class="owner oa">ALL</span></div>
+
+<div class="section-header">public/ — Static assets</div>
+<div class="row"><span class="prefix">├── </span><span class="name">bg_page.jpeg</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name">favicon.ico</span><span class="badge stub">~ in app/</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name">manifest.json</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+
+<div class="section-header">Root config files</div>
+<div class="row"><span class="prefix">├── </span><span class="name config">.env.example</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">.env.local</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">.gitignore</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">.eslintrc / eslint.config.mjs</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">.prettierrc</span><span class="badge miss">❌ missing</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">tsconfig.json</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">next.config.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">tailwind.config.ts</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">package.json</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">vitest.config.ts</span><span class="badge miss">❌ missing</span><span class="owner oa">ALL</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name config">playwright.config.ts</span><span class="badge miss">❌ missing</span><span class="owner oa">ALL</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name config">README.md</span><span class="badge done">✅ done</span><span class="owner ov">V</span></div>
+
+<div class="section-header">tests/</div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">unit/</span><span class="badge miss">❌ empty</span><span class="owner oa">ALL</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">integration/</span><span class="badge miss">❌ empty</span><span class="owner oa">ALL</span></div>
+<div class="row"><span class="prefix">├── </span><span class="name folder">e2e/</span><span class="badge miss">❌ empty</span><span class="owner oa">ALL</span></div>
+<div class="row"><span class="prefix">└── </span><span class="name folder">__mocks__/</span><span class="badge miss">❌ empty</span><span class="owner oa">ALL</span></div>
+
+<!-- Score summary -->
+<div style="margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <div style="font-size:10.5px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Score by owner</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">
+    <div style="padding:8px 12px;border-radius:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary)">
+      <div style="font-size:11px;font-weight:700;color:#3730a3">Vaishnavi</div>
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-primary);margin-top:2px">38 ✅ &nbsp;8 ~ &nbsp;12 ❌</div>
+    </div>
+    <div style="padding:8px 12px;border-radius:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary)">
+      <div style="font-size:11px;font-weight:700;color:#7e22ce">Pavithraa</div>
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-primary);margin-top:2px">0 ✅ &nbsp;2 ~ &nbsp;6 ❌</div>
+    </div>
+    <div style="padding:8px 12px;border-radius:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary)">
+      <div style="font-size:11px;font-weight:700;color:#c2410c">Kalendra</div>
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-primary);margin-top:2px">1 ✅ &nbsp;1 ~ &nbsp;7 ❌</div>
+    </div>
+    <div style="padding:8px 12px;border-radius:8px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary)">
+      <div style="font-size:11px;font-weight:700;color:#166534">Shared / ALL</div>
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-primary);margin-top:2px">1 ✅ &nbsp;0 ~ &nbsp;5 ❌</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
