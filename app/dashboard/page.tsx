@@ -1,8 +1,9 @@
 "use client";
 import "./dashboard.css";
+import Link from "next/link";
 import { AppShell } from "@/src/shared/components/app-shell";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
-import { Users, Briefcase, RefreshCw, ShoppingCart, Search, Maximize2, LineChart as LineChartIcon, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Users, Briefcase, RefreshCw, ShoppingCart, Search, Maximize2, LineChart as LineChartIcon, ChevronDown, ArrowUpRight, Package, FolderKanban } from "lucide-react";
 
 export default function DashboardPage() {
   // KPI data
@@ -39,17 +40,17 @@ export default function DashboardPage() {
   ];
 
   const quickAccess = [
-    { label: "HR", bg: "#eef1ff", iconBg: "#b8c8f5", icon: <Users size={16} />, color: "#4460d0" },
-    { label: "Finance", bg: "#e8f8ff", iconBg: "#38b4e0", icon: <RefreshCw size={16} />, color: "#1890c0" },
-    { label: "Inventory", bg: "#f0ecff", iconBg: "#9b7cf5", icon: <Briefcase size={16} />, color: "#7a4fd0" },
-    { label: "Projects", bg: "#f0ecff", iconBg: "#9b7cf5", icon: <Briefcase size={16} />, color: "#7a4fd0" },
+    { label: "HR",        href: "/hr/dashboard",        bg: "#eef1ff", iconBg: "#b8c8f5", icon: <Users size={16} />,       color: "#4460d0" },
+    { label: "Finance",   href: "/finance/dashboard",   bg: "#e8f8ff", iconBg: "#38b4e0", icon: <RefreshCw size={16} />,   color: "#1890c0" },
+    { label: "Inventory", href: "/inventory/dashboard", bg: "#f0ecff", iconBg: "#9b7cf5", icon: <Package size={16} />,     color: "#7a4fd0" },
+    { label: "Projects",  href: "/projects/dashboard",  bg: "#fff3f0", iconBg: "#f5a04a", icon: <FolderKanban size={16} />, color: "#c0550a" },
   ];
 
   const activities = [
-    { title: "System Update Successful", time: "1 hours ago", dotBg: "#e8f4ff", dotIcon: <RefreshCw size={11} className="text-[#5b7cf5]" />, avatar: "SU", avatarBg: "#b0bce8" },
-    { title: "New Order from ABC Corp.", time: "1 hours ago", dotBg: "#eeeaff", dotIcon: <ShoppingCart size={11} className="text-[#9b7cf5]" />, avatar: "AB", avatarBg: "#c8b8f0" },
-    { title: "HR Payroll processed", time: "1 hours ago", dotBg: "#e8eaff", dotIcon: <RefreshCw size={11} className="text-[#5b7cf5]" />, avatar: "HR", avatarBg: "#b0c8e0" },
-    { title: "Invoice #1234 created", time: "1 hours ago", dotBg: "#eeeaff", dotIcon: <ShoppingCart size={11} className="text-[#9b7cf5]" />, avatar: "IN", avatarBg: "#e8b8d0" },
+    { title: "System Update Successful",  time: "1 hour ago",  dotBg: "#e8f4ff", dotIcon: <RefreshCw size={11} className="text-[#5b7cf5]" />,   avatar: "SU", avatarBg: "#b0bce8" },
+    { title: "New Order from ABC Corp.",  time: "2 hours ago", dotBg: "#eeeaff", dotIcon: <ShoppingCart size={11} className="text-[#9b7cf5]" />, avatar: "AB", avatarBg: "#c8b8f0" },
+    { title: "HR Payroll processed",      time: "3 hours ago", dotBg: "#e8eaff", dotIcon: <RefreshCw size={11} className="text-[#5b7cf5]" />,   avatar: "HR", avatarBg: "#b0c8e0" },
+    { title: "Invoice #1234 created",     time: "4 hours ago", dotBg: "#eeeaff", dotIcon: <ShoppingCart size={11} className="text-[#9b7cf5]" />, avatar: "IN", avatarBg: "#e8b8d0" },
   ];
 
   return (
@@ -150,10 +151,10 @@ export default function DashboardPage() {
               <div className="qa-title">Quick access</div>
               <div className="qa-grid">
                 {quickAccess.map((item, i) => (
-                  <div key={i} className="qa-card" style={{ background: item.bg }}>
+                  <Link key={i} href={item.href} className="qa-card" style={{ background: item.bg }}>
                     <div className="qa-icon-wrap" style={{ background: item.iconBg }}>{item.icon}</div>
                     <span className="qa-card-lbl" style={{ color: item.color }}>{item.label}</span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

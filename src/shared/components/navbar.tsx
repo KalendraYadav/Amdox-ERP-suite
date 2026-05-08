@@ -1,18 +1,12 @@
 "use client";
 import { useState } from "react";
-import { Maximize2, LogOut, Bell } from "lucide-react";
+import { Maximize2, LogOut } from "lucide-react";
 import { useAuthStore } from "@/src/store/useAuthStore";
-import { useNotifStore }from "@/src/store/useNotificationStore";
-import { ROLES } from "@/src/lib/rbac";
-import type { Role } from "@/src/types";
 
 interface NavbarProps { title?: string; }
 
 export function Navbar({ title = "Dashboard" }: NavbarProps) {
-  const { user, logout }  = useAuthStore();
-  const { unread }        = useNotifStore();
-  const role              = (user?.role ?? "admin") as Role;
-  const cfg               = ROLES[role];
+  const { logout } = useAuthStore();
   const [filter, setFilter] = useState("All users");
 
   return (

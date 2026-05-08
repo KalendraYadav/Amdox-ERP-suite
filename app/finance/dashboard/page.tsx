@@ -11,7 +11,7 @@ export default function FinanceDashboard() {
             style={{ background:"rgba(52,211,153,0.1)", borderColor:"rgba(52,211,153,0.25)", color:"#34d399" }}>
             <DollarSign size={10} /> FINANCE MODULE
           </div>
-          <h1 className="text-[26px] font-display font-700 text-white">Finance</h1>
+          <h1 className="text-[26px] font-display font-bold text-slate-800">Finance</h1>
           <p className="text-[13px] text-[#5c667e] mt-1.5 font-mono">GL · AP/AR · Transactions · Invoices</p>
         </div>
         <GlassCard className="p-12 text-center border-2 border-dashed border-white/[0.07]">

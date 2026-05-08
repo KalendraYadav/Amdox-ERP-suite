@@ -167,7 +167,7 @@ export default function MFAPage() {
 
           {error && (
             <p style={{ color: "#e11d48", fontSize: "13px", fontWeight: 500, marginBottom: "15px", marginTop: "-20px" }}>
-              Incorrect code. Use <strong>123456</strong> to continue.
+              Incorrect code. Please try again or resend the OTP.
             </p>
           )}
 

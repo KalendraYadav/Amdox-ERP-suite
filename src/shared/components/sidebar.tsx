@@ -3,15 +3,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, Users, DollarSign,
-  Package, FolderKanban, Settings, 
-  Bell, FileBarChart, LogOut, TrendingUp, ShoppingBag, Cpu
+  Package, FolderKanban, Settings,
+  FileBarChart, TrendingUp, ShoppingBag, Cpu
 } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { useAuthStore } from "@/src/store/useAuthStore";
-import { useUIStore }   from "@/src/store/useUIStore";
-import { useNotifStore }from "@/src/store/useNotificationStore";
-import { ROLES, NAV_BY_ROLE } from "@/src/lib/rbac";
-import type { Role } from "@/src/types";
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string; strokeWidth?: number }>> = {
   LayoutDashboard, BarChart3: TrendingUp, Users, DollarSign,
@@ -19,11 +15,9 @@ const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: 
 };
 
 export function Sidebar() {
-  const pathname  = usePathname();
-  const { user, logout }           = useAuthStore();
-  const { sidebarOpen } = useUIStore();
-  const { unread } = useNotifStore();
-  
+  const pathname = usePathname();
+  const { logout } = useAuthStore();
+
   // Custom navigation items based on mockup sidebar
   const navItems = [
     { label: "Dashboard", href: "/dashboard", icon: "LayoutDashboard" },
@@ -64,7 +58,7 @@ export function Sidebar() {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 space-y-[2px]">
+      <nav className="flex-1 space-y-[2px]" aria-label="Main navigation">
         {navItems.map(({ label, href, icon }, i) => {
           const Icon = ICON_MAP[icon] || LayoutDashboard;
           const isActive = pathname === href;
@@ -76,6 +70,7 @@ export function Sidebar() {
             <Link
               key={href}
               href={href}
+              aria-current={isActive ? "page" : undefined}
               className={cn(
                 "flex items-center gap-[9px] px-[10px] py-[8px] rounded-[10px] transition-all duration-200 group",
                 isActive 
@@ -96,13 +91,22 @@ export function Sidebar() {
         <div className="h-[1px] bg-[rgba(200,210,235,0.4)] mx-[4px] my-[8px]" />
 
         {/* Bottom settings */}
-        <button 
-          onClick={logout}
-          className="w-full flex items-center gap-[9px] px-[10px] py-[8px] rounded-[10px] text-[#5a6080] hover:bg-black/5 transition-all group mt-auto"
+        <Link
+          href="/settings"
+          className={cn(
+            "flex items-center gap-[9px] px-[10px] py-[8px] rounded-[10px] transition-all duration-200 group",
+            pathname === "/settings"
+              ? "text-white font-semibold"
+              : "text-[#5a6080] hover:bg-black/5"
+          )}
+          style={pathname === "/settings" ? {
+            background: "linear-gradient(135deg, #5b7cf5, #7b8ff8)",
+            boxShadow: "0 3px 12px rgba(91, 124, 245, 0.35)"
+          } : {}}
         >
-          <Settings size={15} className="stroke-[#8890b0]" strokeWidth={1.6} />
+          <Settings size={15} className={cn("shrink-0", pathname === "/settings" ? "stroke-white" : "stroke-[#8890b0]")} strokeWidth={1.6} />
           <span className="text-[13px]">Settings</span>
-        </button>
+        </Link>
       </nav>
     </aside>
   );

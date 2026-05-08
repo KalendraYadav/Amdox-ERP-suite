@@ -1,4 +1,3 @@
-"use client";
 import { create } from "zustand";
 import type { Notification } from "@/src/types";
 
@@ -29,10 +28,10 @@ export const useNotifStore = create<NotifStore>(set => ({
     return { items: [item, ...s.items], unread: s.unread + (n.read ? 0 : 1) };
   }),
 
-  markRead: (id) => set(s => ({
-    items:  s.items.map(n => n.id === id ? { ...n, read:true } : n),
-    unread: Math.max(0, s.unread - 1),
-  })),
+  markRead: (id) => set(s => {
+    const items = s.items.map(n => n.id === id ? { ...n, read:true } : n);
+    return { items, unread: items.filter(n => !n.read).length };
+  }),
 
   markAllRead: () => set(s => ({ items: s.items.map(n => ({...n, read:true})), unread:0 })),
   clearAll:    () => set({ items:[], unread:0 }),

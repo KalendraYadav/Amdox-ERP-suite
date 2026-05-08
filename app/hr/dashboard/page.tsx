@@ -11,7 +11,7 @@ export default function HRDashboard() {
             style={{ background:"rgba(167,139,250,0.1)", borderColor:"rgba(167,139,250,0.25)", color:"#a78bfa" }}>
             <Users size={10} /> HR MODULE
           </div>
-          <h1 className="text-[26px] font-display font-700 text-white">HR &amp; Payroll</h1>
+          <h1 className="text-[26px] font-display font-bold text-slate-800">HR &amp; Payroll</h1>
           <p className="text-[13px] text-[#5c667e] mt-1.5 font-mono">Employee lifecycle · Leave · Payroll · Compliance</p>
         </div>
         <GlassCard className="p-12 text-center border-2 border-dashed border-white/[0.07]">

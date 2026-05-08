@@ -39,7 +39,7 @@ export function Modal({ open, onClose, title, children, size = "md", className }
         {title && (
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.07]">
             <h3 className="text-[14px] font-semibold text-[#e4e9f5]">{title}</h3>
-            <button onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5c667e] hover:text-white hover:bg-white/[0.06] transition-all">
+            <button onClick={onClose} aria-label="Close modal" className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5c667e] hover:text-white hover:bg-white/[0.06] transition-all">
               <X size={14} />
             </button>
           </div>

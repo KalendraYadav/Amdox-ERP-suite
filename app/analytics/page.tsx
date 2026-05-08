@@ -1,7 +1,7 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/src/shared/components/app-shell";
-import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Line } from "recharts";
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts";
 
 /* ── Tooltip from charts.tsx ── */
 function ChartTooltip({ active, payload, label }: any) {
@@ -100,8 +100,8 @@ function HeatmapMap() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','8x','9x','10n','11x','12x'];
-  const hotspots: any = { 3:[4,5,6,7], 4:[3,4,5,6,7,8], 5:[4,5,6,7,8,9], 6:[5,6,7,8], 7:[6,7,8] };
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const hotspots: Record<number, number[]> = { 3:[4,5,6,7], 4:[3,4,5,6,7,8], 5:[4,5,6,7,8,9], 6:[5,6,7,8], 7:[6,7,8] };
   const cellColor = (r: number, c: number) => {
     if(hotspots[r]&&hotspots[r].includes(c)){
       const dist=Math.abs(c-6)+Math.abs(r-5);
@@ -114,6 +114,10 @@ function HeatmapMap() {
     return['#1e3a8a','#1e40af','#1e3a8a','#2558c8','#1e40af','#1e3a8a','#2558c8','#1e40af','#1e3a8a','#1e3a8a','#2558c8','#1e40af'][c];
   };
 
+  // Stable deterministic opacity per cell — avoids hydration mismatch from Math.random() in render
+  const stableOpacity = (r: number, c: number) =>
+    0.7 + (((r * 13 + c * 7 + r * c) % 10) / 10) * 0.3;
+
   return (
     <div style={{ overflowX:"auto" }}>
       <div style={{ minWidth:"200px" }}>
@@ -124,10 +128,10 @@ function HeatmapMap() {
           <div key={m} className="hm-row">
             <div className="hm-lbl">{m}</div>
             {Array.from({ length: 12 }).map((_, c) => (
-              <div 
-                key={c} 
-                className="hm-cell" 
-                style={{ background: cellColor(r, c), opacity: mounted ? 0.7 + Math.random() * 0.3 : 1 }} 
+              <div
+                key={c}
+                className="hm-cell"
+                style={{ background: cellColor(r, c), opacity: mounted ? stableOpacity(r, c) : 1 }}
               />
             ))}
           </div>
@@ -357,7 +361,7 @@ export default function AnalyticalDashboardPage() {
                   <div style={{ width:"8px", height:"8px", borderRadius:"50%", background:"#c8b8f0", flexShrink:0, marginTop:"2px" }} />
                 </div>
                 <div className="ins-body">Predicted 18% spike in product Y demand due to sentiment analysis, suggest increasing inventory.</div>
-                <div className="ins-priority"><span className="ins-dot" style={{ background:"#c8b8f0" }} />Priority: Mighor</div>
+                <div className="ins-priority"><span className="ins-dot" style={{ background:"#c8b8f0" }} />Priority: Medium</div>
               </div>
             </div>
           </div>

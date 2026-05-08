@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# audit / debug files (never commit these)
+eslint_errors.json
+errors_clean.json
+lint_errors.txt
+eslint.json
+erp_folder_structure_audit.html
+ts_errors.txt
+
+# design mockup images (use /public or a design tool instead)
+"bg img.jpeg"
+"login page mockup img.jpeg"
